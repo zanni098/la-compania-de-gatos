@@ -1,44 +1,64 @@
-export function CatMark({ size = 30 }: { size?: number }) {
+import Link from "next/link";
+
+type Tone = "light" | "dark";
+
+const TONE = {
+  // on light/white surfaces: yellow cat, off-white eyes (as-is)
+  light: { body: "#FFC400", eye: "#FBFBF8" },
+  // on dark/coloured surfaces: white cat, yellow eyes (inverted)
+  dark: { body: "#FFFFFF", eye: "#FFC400" },
+} as const;
+
+export function CatMark({
+  size = 28,
+  tone = "light",
+  className = "",
+}: {
+  size?: number;
+  tone?: Tone;
+  className?: string;
+}) {
+  const { body, eye } = TONE[tone];
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 32 32"
+      viewBox="0 0 64 64"
       fill="none"
+      className={className}
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient id="flameMark" x1="0" y1="0" x2="32" y2="32">
-          <stop offset="0" stopColor="#FFC400" />
-          <stop offset="0.55" stopColor="#FF7A00" />
-          <stop offset="1" stopColor="#F5301E" />
-        </linearGradient>
-      </defs>
-      {/* ears */}
-      <path d="M4 3 L11 11 L4 13 Z" fill="url(#flameMark)" />
-      <path d="M28 3 L21 11 L28 13 Z" fill="url(#flameMark)" />
-      {/* head */}
-      <path
-        d="M16 7 C23 7 27 12 27 19 C27 25 22 29 16 29 C10 29 5 25 5 19 C5 12 9 7 16 7 Z"
-        fill="url(#flameMark)"
-      />
-      {/* eyes */}
-      <circle cx="12" cy="18" r="1.7" fill="#15120d" />
-      <circle cx="20" cy="18" r="1.7" fill="#15120d" />
-      {/* nose */}
-      <path d="M16 21 l1.6 1.4 h-3.2 Z" fill="#15120d" />
+      <g fill={body}>
+        <path d="M12 30 L16.5 6.5 C16.9 4.6 19 3.9 20.3 5.3 L35 24 Z" />
+        <path d="M52 30 L47.5 6.5 C47.1 4.6 45 3.9 43.7 5.3 L29 24 Z" />
+        <path d="M7.5 34 C7.5 21.5 18 15 32 15 C46 15 56.5 21.5 56.5 34 C56.5 50.5 46 58.5 32 58.5 C18 58.5 7.5 50.5 7.5 34 Z" />
+      </g>
+      <g fill={eye}>
+        <circle cx="24" cy="39" r="5.4" />
+        <circle cx="40" cy="39" r="5.4" />
+      </g>
     </svg>
   );
 }
 
-export function Wordmark() {
+export function Logo({
+  tone = "light",
+  className = "",
+}: {
+  tone?: Tone;
+  className?: string;
+}) {
+  const text = tone === "dark" ? "text-on-dark" : "text-ink";
   return (
-    <a href="#top" className="flex items-center gap-2.5 group">
-      <CatMark size={30} />
-      <span className="font-semibold tracking-tight text-[17px] leading-none">
-        La Compañía
-        <span className="text-[var(--muted)] font-normal"> de Gatos</span>
+    <Link
+      href="/"
+      aria-label="La Compañía de Gatos — home"
+      className={`inline-flex items-center gap-2.5 ${className}`}
+    >
+      <CatMark size={30} tone={tone} />
+      <span className={`text-[15px] font-semibold tracking-tight ${text}`}>
+        La Compañía <span className="opacity-[0.55]">de Gatos</span>
       </span>
-    </a>
+    </Link>
   );
 }

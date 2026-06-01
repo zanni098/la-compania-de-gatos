@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -12,15 +15,26 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_URL = "https://la-compania-de-gatos.vercel.app";
+
 export const metadata: Metadata = {
-  title: "La Compañía de Gatos — Autonomous AI agent studio",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "La Compañía de Gatos — Autonomous AI agent studio",
+    template: "%s — La Compañía de Gatos",
+  },
   description:
     "We design, deploy, and operate fleets of AI agents that run like a company — multi-runtime orchestration, governed autonomy, and multi-platform bots.",
   openGraph: {
     title: "La Compañía de Gatos",
     description:
       "Autonomous AI agents that work like a company. Multi-runtime orchestration, governance, and multi-platform automation.",
+    url: SITE_URL,
+    siteName: "La Compañía de Gatos",
     type: "website",
+  },
+  icons: {
+    icon: "/cat-mark.svg",
   },
 };
 
@@ -32,9 +46,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col antialiased">
+        <SiteHeader />
+        <main className="flex-1">{children}</main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

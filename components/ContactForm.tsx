@@ -45,8 +45,8 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
-      <div className="grid sm:grid-cols-2 gap-4">
+    <form onSubmit={onSubmit} className="space-y-5" noValidate>
+      <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Name" name="name" placeholder="Ada Lovelace" required />
         <Field
           label="Email"
@@ -62,33 +62,46 @@ export function ContactForm() {
         placeholder="Where you work (optional)"
       />
       <div>
-        <label className="block text-[13px] font-medium mb-1.5 text-[var(--ink-soft)]">
-          What do you want to automate?
+        <label
+          htmlFor="message"
+          className="mb-1.5 block text-[13px] font-medium text-ink"
+        >
+          What do you want to automate?{" "}
+          <span className="text-brand" aria-hidden="true">
+            *
+          </span>
         </label>
         <textarea
+          id="message"
           name="message"
           required
-          rows={4}
+          rows={5}
           placeholder="Tell us about the workflow, the platforms, and the outcome you want."
-          className="w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 text-[15px] outline-none focus:border-[#ff7a00] focus:ring-2 focus:ring-[#ff7a00]/20 transition"
+          className="w-full rounded-lg border border-line bg-bg px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-ink-3 focus:border-ink/40"
         />
       </div>
 
       <button
         type="submit"
         disabled={status === "loading"}
-        className="btn btn-flame w-full justify-center disabled:opacity-60"
+        className="btn btn-primary w-full disabled:opacity-60"
       >
         {status === "loading" ? "Sending…" : "Send message"}
       </button>
 
       {status === "ok" && (
-        <p className="text-[14px] text-green-700 bg-green-50 border border-green-200 rounded-lg px-4 py-3">
+        <p
+          role="status"
+          className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-[14px] text-emerald-800"
+        >
           {message}
         </p>
       )}
       {status === "error" && (
-        <p className="text-[14px] text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+        <p
+          role="alert"
+          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-[14px] text-red-700"
+        >
           {message}
         </p>
       )}
@@ -111,16 +124,25 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-[13px] font-medium mb-1.5 text-[var(--ink-soft)]">
+      <label
+        htmlFor={name}
+        className="mb-1.5 block text-[13px] font-medium text-ink"
+      >
         {label}
-        {required && <span className="flame-text"> *</span>}
+        {required && (
+          <span className="text-brand" aria-hidden="true">
+            {" "}
+            *
+          </span>
+        )}
       </label>
       <input
+        id={name}
         name={name}
         type={type}
         required={required}
         placeholder={placeholder}
-        className="w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 text-[15px] outline-none focus:border-[#ff7a00] focus:ring-2 focus:ring-[#ff7a00]/20 transition"
+        className="w-full rounded-lg border border-line bg-bg px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-ink-3 focus:border-ink/40"
       />
     </div>
   );

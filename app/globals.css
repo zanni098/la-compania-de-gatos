@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
+/* =========================================================================
+   La Compañía de Gatos — design system
+   Token-driven, modelled on the Mistral marketing-site language:
+   off-white surfaces, near-black ink, hairline borders, small radii,
+   restrained motion. Brand accent = the cat yellow, used sparingly.
+   ========================================================================= */
+
 @theme inline {
-  --color-cream: #fbf6ee;
-  --color-paper: #ffffff;
-  --color-ink: #15120d;
-  --color-ink-soft: #4b443a;
-  --color-muted: #8a8073;
-  --color-line: #e9e0d2;
-  --color-flame-y: #ffc400;
-  --color-flame-o: #ff7a00;
-  --color-flame-r: #f5301e;
-  --font-sans: var(--font-geist-sans);
+  /* surfaces */
+  --color-bg: #fbfbf8;
+  --color-surface: #ffffff;
+  --color-muted: #f3f3f0;
+  --color-dark: #0a0a0b;
+  --color-dark-2: #15151a;
+
+  /* ink */
+  --color-ink: #1b1b1f;
+  --color-ink-2: #56565d;
+  --color-ink-3: #8d8d94;
+  --color-on-dark: #fafafa;
+  --color-on-dark-2: #a3a3ab;
+
+  /* lines */
+  --color-line: #e6e5e0;
+  --color-line-2: #efeeea;
+  --color-line-dark: #26262c;
+
+  /* brand */
+  --color-brand: #ffc400;
+  --color-brand-ink: #2a2100;
+
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
+
+  /* radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
 }
 
 :root {
-  --cream: #fbf6ee;
-  --paper: #ffffff;
-  --ink: #15120d;
-  --ink-soft: #4b443a;
-  --muted: #8a8073;
-  --line: #e9e0d2;
+  --bg: #fbfbf8;
+  --ink: #1b1b1f;
+  --line: #e6e5e0;
 }
 
 * {
@@ -29,108 +53,202 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--cream);
+  background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-geist-sans), "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font-inter), "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-weight: 450;
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--cream);
+  background: var(--color-brand);
+  color: #2a2100;
 }
 
-/* ---------- typography helpers ---------- */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* focus-visible — accessibility (WCAG 2.2 AA) */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- layout ---------- */
+.container-x {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 40px;
+  }
+}
+
+/* ---------- type ---------- */
 .display {
   font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 0.98;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  font-size: clamp(2.5rem, 1.4rem + 4.6vw, 4.75rem);
 }
-
-.kicker {
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.display-sm {
   font-weight: 600;
-  color: var(--muted);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3rem);
 }
-
-/* ---------- flame gradient ---------- */
-.flame-text {
-  background: linear-gradient(95deg, #ffc400 0%, #ff7a00 48%, #f5301e 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+h1, h2, h3 {
+  letter-spacing: -0.02em;
 }
-
-.flame-bg {
-  background: linear-gradient(135deg, #ffc400 0%, #ff7a00 52%, #f5301e 100%);
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-2);
 }
-
-/* The Mistral-style stacked pixel flag, re-skinned as flame bars */
-.flag {
-  display: inline-grid;
-  grid-template-columns: repeat(3, 1fr);
-  width: 30px;
-  height: 30px;
-  border-radius: 4px;
-  overflow: hidden;
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--color-brand);
 }
-.flag i {
-  display: block;
-  width: 100%;
-  height: 100%;
+.lede {
+  font-size: clamp(1.05rem, 0.98rem + 0.4vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--color-ink-2);
 }
 
 /* ---------- buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  font-weight: 600;
+  font-weight: 550;
   font-size: 15px;
-  padding: 12px 20px;
-  border-radius: 999px;
-  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease,
-    box-shadow 0.15s ease;
-  white-space: nowrap;
+  line-height: 1;
+  padding: 13px 20px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
 }
-.btn:hover {
-  transform: translateY(-1px);
-}
-.btn-dark {
-  background: var(--ink);
-  color: var(--cream);
-}
-.btn-dark:hover {
-  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
-}
-.btn-flame {
+.btn-primary {
+  background: var(--color-ink);
   color: #fff;
-  background: linear-gradient(95deg, #ff7a00 0%, #f5301e 100%);
 }
-.btn-ghost {
-  border: 1px solid var(--ink);
-  color: var(--ink);
+.btn-primary:hover {
+  background: #000;
 }
-.btn-ghost:hover {
-  background: var(--ink);
-  color: var(--cream);
+.btn-brand {
+  background: var(--color-brand);
+  color: var(--color-brand-ink);
+}
+.btn-brand:hover {
+  filter: brightness(0.96);
+}
+.btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-line);
+}
+.btn-secondary:hover {
+  border-color: #c9c8c1;
+  background: #fff;
+}
+.btn-on-dark {
+  background: #fff;
+  color: #0a0a0b;
+}
+.btn-on-dark:hover {
+  background: #ececec;
+}
+.btn-ghost-dark {
+  background: transparent;
+  color: var(--color-on-dark);
+  border-color: var(--color-line-dark);
+}
+.btn-ghost-dark:hover {
+  border-color: #3a3a42;
 }
 
-/* ---------- cards ---------- */
+/* ---------- surfaces ---------- */
 .card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+}
+.card-hover {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card-hover:hover {
+  border-color: #d4d3cc;
+  box-shadow: 0 1px 2px rgba(20, 20, 25, 0.04),
+    0 12px 28px -18px rgba(20, 20, 25, 0.25);
+}
+.hairline {
+  border-top: 1px solid var(--color-line);
 }
 
-.hairline {
-  border-top: 1px solid var(--line);
+/* ---------- legal / long-form prose ---------- */
+.prose-legal {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-ink-2);
+}
+.prose-legal h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.prose-legal h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.prose-legal p {
+  margin-bottom: 1rem;
+}
+.prose-legal ul {
+  margin: 0 0 1rem 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.prose-legal li {
+  margin-bottom: 0.4rem;
+}
+.prose-legal a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-legal strong {
+  color: var(--color-ink);
+  font-weight: 600;
 }
 
 /* ---------- marquee ---------- */
@@ -145,14 +263,30 @@ body {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 32s linear infinite;
+  animation: marquee 38s linear infinite;
+}
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
 }
 
-/* ---------- subtle reveal ---------- */
+/* ---------- reveal ---------- */
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -160,12 +294,24 @@ body {
   }
 }
 .rise {
-  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .marquee-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-.section {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding-left: 24px;
-  padding-right: 24px;
+/* dotted grid texture for hero / dark panels */
+.dotgrid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.05) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+.dotgrid-dark {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 22px 22px;
 }
