@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# La Compañía de Gatos
 
-## Getting Started
+Marketing site for **La Compañía de Gatos** — an AI-agent automation studio that
+designs, deploys, and operates fleets of AI agents that run like a company.
 
-First, run the development server:
+Built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS v4**,
+with a **Supabase**-backed contact form. Design inspired by
+[mistral.ai](https://mistral.ai).
+
+## Sections
+
+- **Hero** — positioning + headline stats
+- **Marquee** — the agent stack we build & orchestrate
+- **What we build** — multi-runtime ops, governed orchestration, multi-platform bots, custom MCP tooling
+- **Runtimes** — the five agent runtimes (OpenClaw, OpenCode, ClawCode, Hermes, Pi)
+- **Orchestration** — Paperclip org chart, budgets & governance
+- **Platforms** — Telegram, WhatsApp, Discord, Slack
+- **Contact** — Supabase-backed lead form (`/api/contact`)
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Contact-form backend (Supabase)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The contact form posts to `app/api/contact/route.ts`. It works out of the box in
+**demo mode** (validates + accepts submissions without persisting). To persist
+leads to Supabase:
 
-## Learn More
+1. Create a Supabase project.
+2. Run [`supabase/schema.sql`](./supabase/schema.sql) in the SQL editor to create
+   the `leads` table.
+3. Set the following environment variables (locally in `.env.local`, and in
+   Vercel project settings):
 
-To learn more about Next.js, take a look at the following resources:
+   ```
+   SUPABASE_URL=https://<project-ref>.supabase.co
+   SUPABASE_SERVICE_ROLE_KEY=<service-role-key>
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   The service-role key is used **server-side only** and is never exposed to the
+   browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy
 
-## Deploy on Vercel
+Deployed on **Vercel**. Push to the default branch to trigger a production
+deploy, or run `vercel --prod`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tech
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js 16 · React 19
+- Tailwind CSS v4
+- `@supabase/supabase-js`
