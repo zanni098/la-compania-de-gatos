@@ -18,13 +18,20 @@ async function resolveWorkflowId(apiKey: string): Promise<string | null> {
     });
     if (!res.ok) return null;
     const data = (await res.json()) as Json;
-    const list =
+    const list = (
       (Array.isArray(data) && data) ||
       (Array.isArray(data.workflows) && data.workflows) ||
       (Array.isArray(data.results) && data.results) ||
-      [];
-    const first = (list as Json[])[0];
-    const id = first?.id ?? first?.workflow_id;
+      []
+    ) as Json[];
+    if (list.length === 0) return null;
+
+    // Prefer the account's default workflow, then any KYC workflow, else first.
+    const pick =
+      list.find((w) => w.is_default === true) ??
+      list.find((w) => w.workflow_type === "kyc") ??
+      list[0];
+    const id = pick?.workflow_id ?? pick?.uuid ?? pick?.id;
     return typeof id === "string" ? id : null;
   } catch {
     return null;
