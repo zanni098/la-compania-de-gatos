@@ -80,6 +80,18 @@ export const SERVICES = [
       "Standardized tool interfaces",
     ],
   },
+  {
+    slug: "shopify",
+    title: "Shopify e-commerce automation",
+    summary:
+      "We wire Claude AI directly into the Shopify Admin API — AI-written product listings, instant customer reply drafts, and order-triggered automations, all running on your existing store.",
+    points: [
+      "AI-generated product descriptions",
+      "Claude-drafted customer replies",
+      "Order webhook automations",
+      "HMAC-verified Shopify webhooks",
+    ],
+  },
 ] as const;
 
 export const PLATFORMS = [
@@ -116,6 +128,7 @@ export const STACK = [
   "Slack",
   "Supabase",
   "Vertex AI",
+  "Shopify",
 ] as const;
 
 export const STATS = [

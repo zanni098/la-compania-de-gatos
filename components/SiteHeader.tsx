@@ -7,6 +7,7 @@ import { Logo } from "@/components/Logo";
 
 const NAV = [
   { href: "/what-we-build", label: "What we build" },
+  { href: "/shopify", label: "Shopify Autopilot" },
   { href: "/runtimes", label: "Runtimes" },
   { href: "/orchestration", label: "Orchestration" },
   { href: "/platforms", label: "Platforms" },
